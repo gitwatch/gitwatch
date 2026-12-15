@@ -10,7 +10,7 @@ GIT_WATCH_DIR=${GIT_WATCH_DIR:-/app/watched-repo}
 GIT_DIR="${GIT_DIR:-}"
 
 # Git options
-GIT_REMOTE=${GIT_REMOTE:-origin}
+GIT_REMOTE=${GIT_REMOTE-origin} # No colon ensures "" disables pushing
 GIT_BRANCH=${GIT_BRANCH:-main}
 
 # Gitwatch behavior
@@ -33,7 +33,9 @@ COMMIT_ON_START=${COMMIT_ON_START:-false}
 cmd=( "/app/gitwatch.sh" )
 
 # Add options with arguments
-cmd+=( -r "${GIT_REMOTE}" )
+if [ -n "${GIT_REMOTE}" ]; then
+  cmd+=( -r "${GIT_REMOTE}" )
+fi
 cmd+=( -b "${GIT_BRANCH}" )
 cmd+=( -s "${SLEEP_TIME}" )
 cmd+=( -m "${COMMIT_MSG}" )
