@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 
-# This is a testscript using the bats testing framework:
-# https://github.com/sstephenson/bats
+# This is a testscript using the bats-core testing framework:
+# https://github.com/bats-core/bats-core
 # To run it, at a command prompt:
 # bats testscript.bats
 
